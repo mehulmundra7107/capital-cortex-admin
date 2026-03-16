@@ -1,0 +1,356 @@
+@use 'sass:color';
+@import url('https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css');
+
+$primary-color : #212529;
+$secondary-color : #3FB1B5;
+$page-background-color:#EEEEEE;
+$background-box-solid-color : #cde4e4;
+$gray-color:#4F5665;
+
+@mixin for-phone {
+    @media (max-width: 768px) { @content; }
+}
+
+@mixin for-desktop {
+    @media (min-width: 769px) { @content; }
+}
+
+.Landing-Page {
+    *,*::before,*::after {
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: black;
+    background-color: $page-background-color;
+    overflow-x: hidden;
+    min-height: 100vh;
+
+    img {
+        max-width: 100%;
+        display: block;
+        height: auto;
+    }
+
+    a {
+        color: $gray-color;
+        text-decoration: none;
+    }
+
+    .navbar {
+        padding: 10px;
+
+        .nav {
+            display: flex;
+            width: 100%;
+            align-items: center;
+
+            li {
+                line-height: 1.6;
+                display: inline;
+                font-size: 18px;
+                @include for-phone { font-size: 14px; }
+            }
+
+            .logo-title::after {
+                content: "Making Lending Easy ";
+                width: 100%;
+                height: 10px;
+                color: black;
+                display: block;
+                font-size: 12px;
+                margin-top: -10px;
+                @include for-phone { font-size: 8px; margin-top: -6px; }
+            }
+
+            li:not(:first-child):not(.logo-title) {
+                margin-left: 20px;
+                @include for-phone { margin-left: 8px; }
+            }
+
+            .logo img {
+                width: 50px;
+                margin-left: 16px;
+                margin-top: 15px;
+                border-radius: 50%;
+                @include for-phone { width: 30px; margin-left: 0; margin-top: 0; }
+            }
+
+            .logo-title {
+                margin: 0 auto 0 0.7em;
+                font-size: 30px;
+                font-weight: 600;
+                padding-top: 0.2em;
+                font-family: 'Josefin Sans';
+                @include for-phone { font-size: 18px; margin: 0 auto 0 0.4em; }
+            }
+
+            .nav-button {
+                background-color: $primary-color;
+                padding: 8px 20px;
+                color: white;
+                border-radius: 10px;
+                margin-right: 40px;
+                a { color: white; }
+                &:hover {
+                    .fa {
+                        transition: .3s all ease-in-out;
+                        transform: translateX(8px);
+                    }
+                }
+                @include for-phone { padding: 4px 10px; border-radius: 8px; margin-right: 0px; }
+            }
+
+            li:hover:not(:last-child):not(:first-child):not(.logo-title) {
+                border-bottom: 2px solid black !important;
+                margin-bottom: -2px;
+                a:hover { text-decoration: none; color: black; }
+            }
+
+            .action {
+                @include for-phone { font-size: 12px; }
+            }
+        }
+    }
+
+    .header {
+        padding: 2rem 0 5rem 0;
+        padding-bottom: 60px;
+        background-size: 100%;
+        @include for-desktop { padding-bottom: 100px; }
+
+        .header-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+
+            .left-section {
+                flex: 50%;
+                margin: 0 1em;
+                padding-left: 20px;
+
+                h1, h2 {
+                    font-family: 'Josefin Sans';
+                    font-weight: 700;
+                    font-size: 60px;
+                    text-transform: capitalize;
+                    line-height: 1.1;
+                    @include for-phone { font-size: 3.2rem; line-height: 1.1; }
+                }
+
+                .sub-title {
+                    display: flex;
+                    flex-wrap: wrap;
+
+                    h2 {
+                        font-size: 2.5rem;
+                        padding-top: 13px;
+                        font-weight: 700;
+                        font-size: 35px;
+                        @include for-phone { font-size: 25px; line-height: 1.0; }
+                    }
+
+                    .inner {
+                        border: 0px solid #ddd;
+                        height: 50px;
+                        line-height: 50px;
+                        font-size: 2.1rem;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                        overflow: hidden;
+                        @include for-phone { font-size: 1.9rem; }
+
+                        span {
+                            animation: animate 6s ease infinite;
+                            position: relative;
+                            color: $primary-color;
+
+                            @keyframes animate {
+                                0%, 100% { top: 0; }
+                                20% { top: 0px; }
+                                25% { top: 0px; }
+                                45% { top: -50px; }
+                                50% { top: -50px; }
+                                75% { top: -100px; }
+                                95% { top: -100px; }
+                            }
+                        }
+                    }
+                }
+
+                p {
+                    color: $gray-color;
+                    margin-top: 10px;
+                    font-size: 1.2rem;
+                    @include for-phone { font-size: 0.8rem; margin-top: 7px; }
+                }
+
+                .search {
+                    margin: 2rem auto;
+                    width: 90%;
+                    position: relative;
+                    display: flex;
+                    @include for-phone { width: 100%; font-size: 10px; flex-wrap: wrap; }
+
+                    .searchButton {
+                        margin-left: 2rem;
+                        width: 50%;
+                        min-height: 56px;
+                        font-weight: 700;
+                        border: 0;
+                        background: $primary-color;
+                        color: white;
+                        border-radius: 10px;
+                        cursor: pointer;
+                        outline: none;
+                        font-size: 1rem;
+
+                        &:hover {
+                            opacity: 0.9;
+                        }
+
+                        @include for-phone { margin-top: 10px; width: 100%; margin-left: 0; }
+                    }
+                }
+            }
+
+            .right-section {
+                img { width: 550px; height: 400px; }
+            }
+        }
+    }
+
+    .do-new {
+        overflow-y: hidden;
+
+        .title {
+            margin-top: 30px;
+            text-align: center;
+            h2 {
+                font-size: 3em;
+                color: $primary-color;
+                @include for-phone { font-size: 30px; }
+            }
+            padding: 10px 0 30px 0;
+        }
+
+        .about-container {
+            overflow-y: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-container .card {
+            position: relative;
+            background-color: $page-background-color;
+            border-width: 0.1;
+            text-align: center;
+
+            .step-indicator {
+                text-align: center;
+                font-weight: 700;
+                font-size: 30px;
+                padding-top: 20px;
+                margin-bottom: -70px;
+                color: #4F5665;
+            }
+        }
+
+        .about-container .card .face {
+            width: 300px;
+            height: 200px;
+            transition: 0.5s;
+            margin: auto;
+            .content-text p { font-size: 15px; }
+        }
+
+        .about-container .card .face.face1 {
+            position: relative;
+            background: $primary-color;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            transform: translateY(100px);
+        }
+
+        .about-container .card:hover .face.face1 {
+            background: $primary-color;
+            transform: translateY(0px);
+        }
+
+        .about-container .card .face.face2 {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: $page-background-color;
+            box-sizing: border-box;
+            box-shadow: 10px 17px 9px -4px rgb(158, 158, 158);
+            transform: translateY(-100px);
+        }
+
+        .about-container .card:hover .face.face2 { transform: translateY(0px); }
+
+        .about-container .card .face.face1 .content {
+            opacity: 0.9;
+            transition: 0.5s;
+            img { width: 140px; margin: auto; }
+        }
+
+        .about-container .card:hover .face.face1 .content { opacity: 1; }
+
+        .about-container .card .face.face1 .content h3 {
+            color: #fff;
+            margin: 10px 0px 0px;
+            text-align: center;
+            font-weight: 400;
+            bottom: 0;
+        }
+    }
+
+    footer {
+        margin-top: 5%;
+        border-top: 6px solid $primary-color;
+        padding: 30px 0;
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Josefin Sans';
+
+            img {
+                width: 60px;
+                margin-bottom: 15px;
+            }
+
+            .logo-title {
+                text-decoration: underline;
+                text-align: center;
+                font-size: 1.5rem;
+                margin-bottom: 8px;
+            }
+
+            p {
+                margin: 4px 0;
+                font-size: 0.9rem;
+                text-align: center;
+            }
+        }
+    }
+
+    .page-content {
+        min-height: 100vh;
+        font-size: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
